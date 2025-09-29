@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교과목 질문게시판</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 교과목 질문게시판</h1>
+            <p>궁금한 교과목에 대해 질문하고 답변을 받아보세요!</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="questions">질문 목록</button>
+            <button class="tab-btn" data-tab="ask">질문하기</button>
+            <button class="tab-btn" data-tab="subjects">교과목 관리</button>
+        </nav>
+
+        <!-- 질문 목록 탭 -->
+        <div id="questions" class="tab-content active">
+            <div class="filter-section">
+                <select id="subjectFilter">
+                    <option value="">전체 교과목</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="질문 검색...">
+                <button id="searchBtn">검색</button>
+            </div>
+            
+            <div class="questions-list" id="questionsList">
+                <!-- 질문들이 동적으로 추가됩니다 -->
+            </div>
+        </div>
+
+        <!-- 질문하기 탭 -->
+        <div id="ask" class="tab-content">
+            <form id="questionForm" class="question-form">
+                <div class="form-group">
+                    <label for="questionSubject">교과목</label>
+                    <select id="questionSubject" required>
+                        <option value="">교과목을 선택하세요</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionTitle">질문 제목</label>
+                    <input type="text" id="questionTitle" placeholder="질문 제목을 입력하세요" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionContent">질문 내용</label>
+                    <textarea id="questionContent" placeholder="질문 내용을 자세히 입력하세요" rows="6" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionAuthor">작성자</label>
+                    <input type="text" id="questionAuthor" placeholder="이름을 입력하세요" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">질문 등록</button>
+            </form>
+        </div>
+
+        <!-- 교과목 관리 탭 -->
+        <div id="subjects" class="tab-content">
+            <div class="subjects-section">
+                <h3>교과목 목록</h3>
+                <div class="subjects-list" id="subjectsList">
+                    <!-- 교과목들이 동적으로 추가됩니다 -->
+                </div>
+                
+                <form id="subjectForm" class="subject-form">
+                    <h4>새 교과목 추가</h4>
+                    <div class="form-group">
+                        <input type="text" id="subjectName" placeholder="교과목명을 입력하세요" required>
+                        <button type="submit">추가</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 질문 상세 모달 -->
+    <div id="questionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent">
+                <!-- 질문 상세 내용이 여기에 표시됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
